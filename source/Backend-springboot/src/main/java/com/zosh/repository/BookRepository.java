@@ -1,0 +1,63 @@
+package com.zosh.repository;
+
+import com.zosh.modal.Book;
+import com.zosh.modal.Genre;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+/**
+ * Repository interface for Book entity.
+ * Provides CRUD operations and custom query methods for searching and filtering books.
+ */
+@Repository
+public interface BookRepository extends JpaRepository<Book, Long> {
+
+    /**
+     * Find a book by ISBN
+     */
+    Optional<Book> findByIsbn(String isbn);
+
+    /**
+     * Check if a book exists with the given ISBN
+     */
+    boolean existsByIsbn(String isbn);
+
+
+    /**
+     * Advanced search with filters - search by title, author, ISBN and filter by genre.
+     * Note: searchPattern should be a pre-built lower-case wildcard string like "%term%",
+     * or null to skip text search. This avoids PostgreSQL type-inference issues with LOWER(CONCAT(...)).
+     */
+    @Query("SELECT b FROM Book b WHERE " +
+           "(:searchPattern IS NULL OR " +
+           "LOWER(b.title) LIKE :searchPattern OR " +
+           "LOWER(b.author) LIKE :searchPattern OR " +
+           "LOWER(b.isbn) LIKE :searchPattern) AND " +
+           "(:genreId IS NULL OR b.genre.id = :genreId) AND " +
+           "(:availableOnly = false OR b.availableCopies > 0) AND " +
+           "b.active = true")
+    Page<Book> searchBooksWithFilters(
+        @Param("searchPattern") String searchPattern,
+        @Param("genreId") Long genreId,
+        @Param("availableOnly") boolean availableOnly,
+        Pageable pageable
+    );
+
+
+    /**
+     * Count total active books
+     */
+    long countByActiveTrue();
+
+    /**
+     * Count available books
+     */
+    @Query("SELECT COUNT(b) FROM Book b WHERE b.availableCopies > 0 AND b.active = true")
+    long countAvailableBooks();
+}
