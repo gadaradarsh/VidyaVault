@@ -4,3 +4,4 @@ target/
 jdk17/
 .env
 *.log
+*.zip

@@ -22,6 +22,9 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
     @Autowired
     private JwtProvider jwtProvider;
 
+    @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:5173}")
+    private String frontendBaseUrl;
+
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
                                         Authentication authentication) throws IOException, ServletException {
@@ -54,7 +57,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
     protected String determineTargetUrl(String token, User user) {
         // Redirect to frontend with token as query parameter
         // Frontend will extract the token and store it
-        String frontendUrl = "http://localhost:5173/oauth2/callback";
+        String frontendUrl = frontendBaseUrl + "/oauth2/callback";
 
         return UriComponentsBuilder.fromUriString(frontendUrl)
                 .queryParam("token", token)

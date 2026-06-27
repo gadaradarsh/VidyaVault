@@ -276,8 +276,8 @@ const Login = () => {
                 variant="outlined"
                 disabled={loading}
                 onClick={() => {
-                  window.location.href = 
-                  'http://localhost:5000/oauth2/authorization/google';
+                  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+                  window.location.href = `${baseUrl}/oauth2/authorization/google`;
                 }}
                 sx={{
                   py: 1.5,
