@@ -13,7 +13,7 @@ import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
 
 import UserLayout from "./components/layout/UserLayout";
-import AdminLayout from "./admin/layout/AdminLayout";
+import AdminLayout from "./Admin/layout/AdminLayout";
 
 import "./App.css";
 import { useSelector } from "react-redux";
@@ -41,7 +41,7 @@ import AdminFinesPage from "./Admin/pages/fines/AdminFinesPage";
 import WishlistPage from "./pages/Wishlist/WishlistPage";
 
 // Lazy load admin pages
-const AdminBooksPage = React.lazy(() => import("./admin/pages/books/AdminBooksPage"));
+const AdminBooksPage = React.lazy(() => import("./Admin/pages/books/AdminBooksPage"));
 
 function App() {
   const { auth } = useSelector((store) => store);
