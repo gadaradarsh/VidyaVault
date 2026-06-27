@@ -1,6 +1,6 @@
 import { AccessTime, LibraryBooks } from "@mui/icons-material";
 import React from "react";
-import GetStatusChip from "./getStatusChip";
+import GetStatusChip from "./GetStatusChip";
 import { Button, Chip } from "@mui/material";
 import { getDaysRemainingColor } from "./utils";
 import { useNavigate } from "react-router-dom";

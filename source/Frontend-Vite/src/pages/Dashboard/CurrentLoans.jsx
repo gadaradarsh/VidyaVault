@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { getDaysRemainingColor } from './utils';
 import { useNavigate } from 'react-router-dom';
-import GetStatusChip from './getStatusChip';
+import GetStatusChip from './GetStatusChip';
 import CurrentLoanCard from './CurrentLoanCard';
 import { fetchMyBookLoans } from '../../store/features/bookLoans/bookLoanThunk';
 import { useEffect } from 'react';

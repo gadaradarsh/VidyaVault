@@ -1,7 +1,7 @@
 import { EventAvailable } from '@mui/icons-material';
 import React from 'react'
 import { useNavigate } from 'react-router-dom';
-import GetStatusChip from './getStatusChip';
+import GetStatusChip from './GetStatusChip';
 import { Button } from '@mui/material';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
